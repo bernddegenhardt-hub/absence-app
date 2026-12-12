@@ -17,7 +17,11 @@ fieldset { border: 0; padding: 0; margin: 0 0 20px; }
 legend { font-weight: 600; margin-bottom: 8px; color: var(--accent); }
 label { display: block; margin-bottom: 12px; font-size: .95rem; }
 .row { display: flex; gap: 12px; }
-.row > label { flex: 1; }
+.row > label, .row > .field { flex: 1; }
+/* Beschriftung, Eingabe, Hinweis und Fehler sind Geschwister, damit die Beschriftung nur ihren Text enthält */
+.field { margin-bottom: 12px; font-size: .95rem; }
+.field > label { margin-bottom: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .row > .narrow { flex: 0 0 30%; }
 input, textarea, select { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; font: inherit;
         color: inherit; background: transparent; border: 1px solid var(--border); border-radius: 8px; }
@@ -87,7 +91,7 @@ button.link.danger { color: var(--error); }
 .segmented input:checked + span { background: var(--accent); color: #fff; }
 .segmented input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -4px; }
 .birthday .dates { margin-top: 4px; }
-.birthday .dates > label { margin-bottom: 0; }
+.birthday .dates > .field { margin-bottom: 0; }
 .birthday .dates > .grow { flex: 2; }
 /* Tag/Monat/Jahr bleiben auch auf schmalen Bildschirmen nebeneinander */
 @media (max-width: 480px) { .row.dates { flex-direction: row; gap: 8px; } }

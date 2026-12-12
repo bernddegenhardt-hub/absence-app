@@ -15,18 +15,20 @@
       <fieldset>
         <legend>Persönliche Daten</legend>
         <div class="row">
-          <label>Vorname
-            <input name="first_name" autocomplete="given-name" required maxlength="60">
-            <small class="error" data-for="first_name"></small>
-          </label>
-          <label>Nachname
-            <input name="last_name" autocomplete="family-name" required maxlength="60">
-            <small class="error" data-for="last_name"></small>
-          </label>
+          <div class="field">
+            <label for="first_name">Vorname</label>
+            <input id="first_name" name="first_name" autocomplete="given-name" required maxlength="60" aria-errormessage="first_name-error">
+            <small id="first_name-error" class="error" data-for="first_name"></small>
+          </div>
+          <div class="field">
+            <label for="last_name">Nachname</label>
+            <input id="last_name" name="last_name" autocomplete="family-name" required maxlength="60" aria-errormessage="last_name-error">
+            <small id="last_name-error" class="error" data-for="last_name"></small>
+          </div>
         </div>
         <div class="birthday" role="group" aria-labelledby="birthday-label">
           <div class="birthday-head">
-            <span id="birthday-label">Geburtsdatum <span class="optional">(optional)</span></span>
+            <span id="birthday-label"><span id="birthday-name">Geburtsdatum</span> <span class="optional">(optional)</span></span>
             <div class="segmented" role="radiogroup" aria-label="Eingabeart Geburtsdatum">
               <label><input type="radio" name="birthday_mode" value="text" checked><span>Eingabefeld</span></label>
               <label><input type="radio" name="birthday_mode" value="select"><span>Auswahlfelder</span></label>
@@ -34,72 +36,85 @@
           </div>
 
           <div id="birthday-text-view">
-            <input name="birthday_text" aria-label="Geburtsdatum im Format TT.MM.JJJJ" placeholder="TT.MM.JJJJ"
+            <input id="birthday_text" name="birthday_text" aria-labelledby="birthday-name" aria-describedby="birthday-format"
+                   aria-errormessage="birthday-error" placeholder="TT.MM.JJJJ"
                    inputmode="numeric" maxlength="10" autocomplete="bday">
+            <span id="birthday-format" class="visually-hidden">Format TT.MM.JJJJ</span>
           </div>
 
           <div id="birthday-select-view" class="row dates" hidden>
-            <label>Tag
-              <select name="birthday_day" autocomplete="bday-day"><option value="">–</option></select>
-            </label>
-            <label class="grow">Monat
-              <select name="birthday_month" autocomplete="bday-month"><option value="">–</option></select>
-            </label>
-            <label>Jahr
-              <select name="birthday_year" autocomplete="bday-year"><option value="">–</option></select>
-            </label>
+            <div class="field">
+              <label for="birthday_day">Tag</label>
+              <select id="birthday_day" name="birthday_day" autocomplete="bday-day" aria-errormessage="birthday-error"><option value="">–</option></select>
+            </div>
+            <div class="field grow">
+              <label for="birthday_month">Monat</label>
+              <select id="birthday_month" name="birthday_month" autocomplete="bday-month" aria-errormessage="birthday-error"><option value="">–</option></select>
+            </div>
+            <div class="field">
+              <label for="birthday_year">Jahr</label>
+              <select id="birthday_year" name="birthday_year" autocomplete="bday-year" aria-errormessage="birthday-error"><option value="">–</option></select>
+            </div>
           </div>
-          <small class="error" data-for="birthday"></small>
+          <small id="birthday-error" class="error" data-for="birthday"></small>
         </div>
       </fieldset>
 
       <fieldset>
         <legend>Kontakt</legend>
-        <label>E-Mail-Adresse
-          <input name="email" type="email" autocomplete="email" required>
-          <small class="error" data-for="email"></small>
-        </label>
-        <label>Mobile Telefonnummer
-          <input name="mobile_phone" type="tel" autocomplete="tel" placeholder="0171 1234567" required>
-          <small class="error" data-for="mobile_phone"></small>
-        </label>
+        <div class="field">
+          <label for="email">E-Mail-Adresse</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-errormessage="email-error">
+          <small id="email-error" class="error" data-for="email"></small>
+        </div>
+        <div class="field">
+          <label for="mobile_phone">Mobile Telefonnummer</label>
+          <input id="mobile_phone" name="mobile_phone" type="tel" autocomplete="tel" placeholder="0171 1234567" required aria-errormessage="mobile_phone-error">
+          <small id="mobile_phone-error" class="error" data-for="mobile_phone"></small>
+        </div>
       </fieldset>
 
       <fieldset>
         <legend>Adresse</legend>
         <div class="row">
-          <label class="grow">Straße
-            <input name="address.street" autocomplete="address-line1" required>
-            <small class="error" data-for="address.street"></small>
-          </label>
-          <label class="narrow">Hausnr.
-            <input name="address.house_number" required maxlength="10">
-            <small class="error" data-for="address.house_number"></small>
-          </label>
+          <div class="field grow">
+            <label for="address-street">Straße</label>
+            <input id="address-street" name="address.street" autocomplete="address-line1" required aria-errormessage="address-street-error">
+            <small id="address-street-error" class="error" data-for="address.street"></small>
+          </div>
+          <div class="field narrow">
+            <label for="address-house_number">Hausnr.</label>
+            <input id="address-house_number" name="address.house_number" required maxlength="10" aria-errormessage="address-house_number-error">
+            <small id="address-house_number-error" class="error" data-for="address.house_number"></small>
+          </div>
         </div>
         <div class="row">
-          <label class="narrow">PLZ
-            <input name="address.postal_code" autocomplete="postal-code" inputmode="numeric" pattern="\d{5}" maxlength="5" required>
-            <small class="error" data-for="address.postal_code"></small>
-          </label>
-          <label class="grow">Ort
-            <input name="address.city" autocomplete="address-level2" required>
-            <small class="error" data-for="address.city"></small>
-          </label>
+          <div class="field narrow">
+            <label for="address-postal_code">PLZ</label>
+            <input id="address-postal_code" name="address.postal_code" autocomplete="postal-code" inputmode="numeric" pattern="\d{5}" maxlength="5" required aria-errormessage="address-postal_code-error">
+            <small id="address-postal_code-error" class="error" data-for="address.postal_code"></small>
+          </div>
+          <div class="field grow">
+            <label for="address-city">Ort</label>
+            <input id="address-city" name="address.city" autocomplete="address-level2" required aria-errormessage="address-city-error">
+            <small id="address-city-error" class="error" data-for="address.city"></small>
+          </div>
         </div>
       </fieldset>
 
       <fieldset>
         <legend>Zugang</legend>
-        <label>Passwort
-          <input name="password" type="password" autocomplete="new-password" minlength="8" required>
-          <small class="hint">Mindestens 8 Zeichen, mit Buchstaben und Ziffern.</small>
-          <small class="error" data-for="password"></small>
-        </label>
-        <label>Passwort wiederholen
-          <input name="password_confirm" type="password" autocomplete="new-password" required>
-          <small class="error" data-for="password_confirm"></small>
-        </label>
+        <div class="field">
+          <label for="password">Passwort</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint" aria-errormessage="password-error">
+          <small id="password-hint" class="hint">Mindestens 8 Zeichen, mit Buchstaben und Ziffern.</small>
+          <small id="password-error" class="error" data-for="password"></small>
+        </div>
+        <div class="field">
+          <label for="password_confirm">Passwort wiederholen</label>
+          <input id="password_confirm" name="password_confirm" type="password" autocomplete="new-password" required aria-errormessage="password_confirm-error">
+          <small id="password_confirm-error" class="error" data-for="password_confirm"></small>
+        </div>
       </fieldset>
 
       <div id="form-message" role="alert"></div>

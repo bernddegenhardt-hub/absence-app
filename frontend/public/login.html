@@ -12,14 +12,16 @@
     <p class="lead">Melde dich an, um deine Abwesenheiten zu verwalten.</p>
 
     <form id="login-form" novalidate>
-      <label>E-Mail-Adresse
-        <input name="email" type="email" autocomplete="username" required autofocus>
-        <small class="error" data-for="email"></small>
-      </label>
-      <label>Passwort
-        <input name="password" type="password" autocomplete="current-password" required>
-        <small class="error" data-for="password"></small>
-      </label>
+      <div class="field">
+        <label for="email">E-Mail-Adresse</label>
+        <input id="email" name="email" type="email" autocomplete="username" required autofocus aria-errormessage="email-error">
+        <small id="email-error" class="error" data-for="email"></small>
+      </div>
+      <div class="field">
+        <label for="password">Passwort</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required aria-errormessage="password-error">
+        <small id="password-error" class="error" data-for="password"></small>
+      </div>
       <label class="checkbox">
         <input name="remember" type="checkbox"> Angemeldet bleiben (30 Tage)
       </label>
