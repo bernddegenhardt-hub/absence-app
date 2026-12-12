@@ -12,8 +12,8 @@ Funktionalität: Registrieren
     Wenn ich mich als "Max Mustermann" mit "max@example.de" registriere
     Dann sehe ich die Meldung "Willkommen, Max! Dein Konto wurde erstellt."
     Und ich bin auf der Startseite
-    Und im Profil steht bei "Name" "Max Mustermann"
-    Und im Profil steht bei "Mobil" "+491711234567"
+    Und bei "Name" steht "Max Mustermann"
+    Und bei "Mobil" steht "+491711234567"
 
   Szenario: Nach der Registrierung kann man sich wieder anmelden
     Angenommen ich öffne die Registrierungsseite
@@ -22,7 +22,7 @@ Funktionalität: Registrieren
     Wenn ich auf "Abmelden" klicke
     Und ich mich mit "max@example.de" und Passwort "Geheim123" anmelde
     Dann bin ich auf der Startseite
-    Und ich sehe die Begrüßung "Hallo, Max!"
+    Und ich sehe den Text "Hallo, Max!"
 
   Szenario: E-Mail-Adresse ist bereits registriert
     Angenommen es gibt ein Konto für "Erika Muster" mit "max@example.de" und Passwort "Geheim123"
@@ -61,7 +61,7 @@ Funktionalität: Registrieren
 
   Szenariogrundriss: Fehler, die schon im Browser erkannt werden
     Angenommen ich öffne die Registrierungsseite
-    Und ich fülle das Registrierungsformular für "Max Mustermann" gültig aus
+    Und ich fülle das Formular mit gültigen Daten aus
     Wenn ich bei "<feld>" "<wert>" eintrage
     Und ich auf "Konto erstellen" klicke
     Dann steht beim Feld "<feld>" der Fehler "<fehler>"
@@ -72,12 +72,23 @@ Funktionalität: Registrieren
       | feld                 | wert      | fehler                           |
       | E-Mail-Adresse       | max@      | Ungültige E-Mail-Adresse         |
       | PLZ                  | 1234      | 5 Ziffern                        |
-      | Passwort             | kurz1     | Mindestens 8 Zeichen             |
       | Passwort wiederholen | Anders123 | Passwörter stimmen nicht überein |
+
+  Szenario: Zu kurzes Passwort wird schon im Browser erkannt
+    Angenommen ich öffne die Registrierungsseite
+    Und ich fülle das Formular mit gültigen Daten aus
+    Wenn ich folgende Werte eintrage:
+      | Passwort             | kurz1 |
+      | Passwort wiederholen | kurz1 |
+    Und ich auf "Konto erstellen" klicke
+    Dann steht beim Feld "Passwort" der Fehler "Mindestens 8 Zeichen"
+    Und beim Feld "Passwort wiederholen" steht kein Fehler
+    Und ich sehe keine Meldung
+    Und ich bin auf der Registrierungsseite
 
   Szenariogrundriss: Fehler, die der Server meldet
     Angenommen ich öffne die Registrierungsseite
-    Und ich fülle das Registrierungsformular für "Max Mustermann" gültig aus
+    Und ich fülle das Formular mit gültigen Daten aus
     Wenn ich bei "<feld>" "<wert>" eintrage
     Und ich auf "Konto erstellen" klicke
     Dann sehe ich die Meldung "Bitte prüfe die markierten Felder."
@@ -86,7 +97,17 @@ Funktionalität: Registrieren
 
     Beispiele:
       | feld                 | wert          | fehler                                                           |
-      | Passwort             | nurbuchstaben | Passwort muss Buchstaben und Ziffern enthalten                   |
       | Mobile Telefonnummer | 030 123456    | Keine deutsche Mobilnummer (muss mit 015, 016 oder 017 beginnen) |
       | Vorname              | Max3          | Name enthält ungültige Zeichen                                   |
       | Hausnr.              | abc           | Ungültige Hausnummer                                             |
+
+  Szenario: Passwort ohne Ziffern meldet der Server
+    Angenommen ich öffne die Registrierungsseite
+    Und ich fülle das Formular mit gültigen Daten aus
+    Wenn ich folgende Werte eintrage:
+      | Passwort             | nurbuchstaben |
+      | Passwort wiederholen | nurbuchstaben |
+    Und ich auf "Konto erstellen" klicke
+    Dann sehe ich die Meldung "Bitte prüfe die markierten Felder."
+    Und beim Feld "Passwort" steht der Fehler "Passwort muss Buchstaben und Ziffern enthalten"
+    Und ich bin auf der Registrierungsseite

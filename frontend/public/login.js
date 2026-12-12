@@ -8,7 +8,9 @@ function setMessage(text, type) {
 
 function setFieldError(name, text) {
   form.querySelector(`.error[data-for="${name}"]`).textContent = text;
-  form[name].toggleAttribute("aria-invalid", Boolean(text));
+  // aria-invalid muss "true" sein, sonst gilt das Feld als gültig und die Fehlermeldung wird nicht vorgelesen
+  if (text) form[name].setAttribute("aria-invalid", "true");
+  else form[name].removeAttribute("aria-invalid");
 }
 
 form.addEventListener("submit", async (e) => {

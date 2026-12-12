@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { test as base, createBdd } from 'playwright-bdd';
 
-type Szenario = {
+export type Szenario = {
   /** Eindeutige Kennung pro Szenario, damit sich E-Mail-Adressen nie wiederholen. */
   id: string;
   /** Macht eine E-Mail aus der Feature-Datei eindeutig: max@example.de → max+<id>@example.de */

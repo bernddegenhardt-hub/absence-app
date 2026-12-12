@@ -12,14 +12,14 @@ Funktionalität: Anmelden
     Und ich öffne die Anmeldeseite
     Wenn ich mich mit "max@example.de" und Passwort "Geheim123" anmelde
     Dann bin ich auf der Startseite
-    Und ich sehe die Begrüßung "Hallo, Max!"
+    Und ich sehe den Text "Hallo, Max!"
 
   Szenariogrundriss: Anmeldung mit falschen Zugangsdaten
     Angenommen es gibt ein Konto für "Max Mustermann" mit "max@example.de" und Passwort "Geheim123"
     Und ich öffne die Anmeldeseite
     Wenn ich mich mit "<email>" und Passwort "<passwort>" anmelde
     Dann sehe ich die Meldung "E-Mail-Adresse oder Passwort ist falsch"
-    Und das Passwortfeld ist leer
+    Und das Feld "Passwort" ist leer
     Und ich bin auf der Anmeldeseite
 
     Beispiele:
@@ -106,7 +106,7 @@ Funktionalität: Anmelden
     Wenn ich mich 5-mal mit "max@example.de" und einem falschen Passwort anmelde
     Und ich mich mit "erika@example.de" und Passwort "Geheim456" anmelde
     Dann bin ich auf der Startseite
-    Und ich sehe die Begrüßung "Hallo, Erika!"
+    Und ich sehe den Text "Hallo, Erika!"
 
   # ---------- Angemeldet bleiben ----------
 
